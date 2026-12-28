@@ -25,3 +25,25 @@ Azure SQL Database Explained in Hindi | Complete Beginner Guide + Practical (All
 
     The System-assigned Managed gives the Azure SQL logical server its own identity in Microsoft Entra ID.
 		This allows the SQL server to authenticate securely to supported Azure services without storing usernames, passwords, or client secrets. Basically, It gives a Microsoft Entra identity for password less authentication to supported Azure services to SQL Server.
+
+## Notes:
+	
+		1. Logical Server:  It is a management container for the Azure SQL Databases. It controls settings such as firewalls rules, authentication and administration.
+		2. Database: The actual resource where your application's tables, records and other data are stored.
+		3. Serverless compute: Automatically adjust databases compute resources(i.e., Ram, CPUs, Memory) based on workload.
+		4. Auto-pause: It is a feature that can pause database compute after a configured period of inactivity, reducing compute costs.
+			§ When a connection arrives, the database automatically resumes, which may introduce a delay.
+			§ Its purpose - Reduce costs for development testing, applications with intermittent(Occasional) usages
+		5. Firewall Rules: It determines which IP addresses or network can connect to your Azure SQL Logical Server.
+		6. Microsoft Entra Administrator: Microsoft Entra ID provides identity-based authentication for Azure SQL. However, An Entra Administrator is a designated user or group that can administer databases access through Microsoft Entra authentication.
+		7. Managed Identity: A managed Identity allows an Azure application to authentication to Azure SQL without storing database passwords in application code. Azure App Service -> Managed Identity -> Azure SQL Database
+		8. Azure Key Vault: It is a Cloud service for securely storing and managing sensitive information, including 
+			i. Secret: Passwords, Connection strings and APIs
+			ii. Key: Cryptographic Keys
+			iii. Certificates: TLS/SSL Certificates
+		9. Azure Key Vault supports Two Authorization Models 
+			i. Azure RBAC: Assign Permissions Through Azure Roles
+			ii. Key Vault Access Policies: The Legacy Authorization model (User_id and Password)
+		10. Control Plane vs Data Plane:
+		Control Plane -> Manage The Key Vault Resources, For example - Create Vault, Delete Vault, Manage Settings.
+		Data Plane -> Access Stored information, For example - Retrieve a secret's Value.
