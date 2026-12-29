@@ -38,8 +38,8 @@
 	| Run notebooks and pipelines | ✅ | ✅ | ✅ | ❌ |
 	| Manage workspace access | ✅ | Limited | ❌ | ❌ |
 	| Manage workspace settings | ✅ | Limited | ❌ | ❌ |
-| Delete workspace | ✅ | ❌ | ❌ | ❌ |
-| Assign workspace roles | ✅ | Limited | ❌ | ❌ |
+	| Delete workspace | ✅ | ❌ | ❌ | ❌ |
+	| Assign workspace roles | ✅ | Limited | ❌ | ❌ |
 
 ### Notes: 
  I) 
