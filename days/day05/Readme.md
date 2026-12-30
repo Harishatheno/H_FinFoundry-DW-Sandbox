@@ -41,5 +41,27 @@
 	| Delete workspace | ✅ | ❌ | ❌ | ❌ |
 	| Assign workspace roles | ✅ | Limited | ❌ | ❌ |
 
-### Notes: 
- I) 
+### Notes
+
+1. **Mirroring:** A data replication feature in Fabric that continuously copies data from operational databases into OneLake, storing it in the open Delta Lake format.
+2. **Capacity:** The compute resource that runs Fabric workloads. Fabric capacity is measured in Capacity Units (CUs).
+3. **Workspace:** A logical container used to organize and manage Fabric resources. It includes lakehouses, warehouses, notebooks, data pipelines, mirrored databases, semantic models, and Power BI reports.
+4. **Items:** Individual resources created inside a workspace.
+5. **OneLake:** The unified logical data lake for Microsoft Fabric. It is Fabric's storage foundation and supports the open Delta Lake format.
+6. **Delta Tables:** Store data in Parquet files (columnar storage files) and a Delta transaction log, enabling time travel and schema enforcement.
+7. **SQL Analytics Endpoint:** Provides a T-SQL interface for querying Delta tables stored in OneLake. Fabric automatically creates a SQL analytics endpoint for mirrored databases.
+8. **Lakehouse:** Combines the capabilities of a data lake and a data warehouse.
+9. **Data Warehouse:** Designed mainly for storing structured data and performing SQL-based analytics. It uses SQL for querying and analytics.
+10. **Workspace roles:** Control what users can do inside a workspace and follow role-based access control (RBAC). The four roles are Owner, Member, Contributor, and Viewer, each with its own access controls.
+
+| Fabric Stock Keeping Units | Capacity Units (CUs) | Compute capacity |
+|---|---:|---|
+| F2 | 2 | Small |
+| F4 | 4 | Small |
+| F8 | 8 | Medium |
+| F16 | 16 | Medium |
+| F32 | 32 | Large |
+| F64 | 64 | Large |
+| F128 | 128 | Very large |
+| F256 | 256 | Very large |
+
