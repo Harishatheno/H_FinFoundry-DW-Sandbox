@@ -136,3 +136,31 @@ Fabric simplifies integration with its analytics workloads.
 3. **DELETE:** Existing records removed.
 
 Instead of copying an entire database repeatedly, CDC allows you to process only the changes.
+
+# My Understanding:
+
+*1) Why can't the mirror alone answer "how long did applications sit in Submitted status last month?"*
+	
+	Because Microsoft Fabric Mirroring primarily maintains the current state of source data, not the complete history of every status change. 
+	What can we do then…
+		○ Enable Change Data Capture (CDC) or maintain a status-history table at the source.
+		○ Store status transitions with timestamps in a Fabric Lakehouse.
+		○ Calculate the duration between entering and leaving each status.
+		
+*2) What kinds of column are not mirrored, and what does the design do for tables that need them?*
+	
+	Depending upon Source Database, Some column types aren't supported by Fabric Mirroring
+	Azure SQL Database mirroring, unsupported types include:
+		• geometry
+		• geography
+		• hierarchyid
+		• sql_variant
+	What can we do then…
+		1. Create a source-side view or staging table that converts unsupported values into supported data types.
+		2. Use a Fabric Data Factory pipeline to copy the transformed data into a Lakehouse.
+		3. Maintain those tables separately from the mirrored tables.
+	
+*3) What is a shortcut, and is any data copied when you create one?*
+	
+	A shortcut in Microsoft Fabric is a reference to data stored in another location. Basically it allows Fabric to access existing data without physically copying it.
+	
